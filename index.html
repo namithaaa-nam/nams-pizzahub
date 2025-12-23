@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nam's Pizzas Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Poppins',sans-serif;
+    background:#fff;
+    color:#000;
+}
+button{cursor:pointer}
+
+/* ===== NAVBAR ===== */
+nav{
+    background:#d62828;
+    color:#fff;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+nav h1{
+    font-family:'Lobster',cursive;
+    font-size:2.3rem;
+}
+.cart-btn{
+    background:#fff;
+    color:#d62828;
+    padding:8px 16px;
+    border-radius:20px;
+    font-weight:600;
+    border:none;
+}
+
+/* ===== HERO ===== */
+.hero{
+    background:#000;
+    color:#fff;
+    text-align:center;
+    padding:70px 20px;
+}
+.hero h2{
+    font-size:3rem;
+    color:#e63946;
+}
+.hero p{
+    margin-top:10px;
+    font-size:1.2rem;
+}
+
+/* ===== OFFER ===== */
+.offer{
+    background:#e63946;
+    color:#fff;
+    text-align:center;
+    padding:15px;
+    font-weight:600;
+}
+
+/* ===== MENU ===== */
+.menu{
+    padding:50px 20px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+.card{
+    width:260px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+    overflow:hidden;
+    transition:transform 0.4s;
+}
+.card:hover{transform:translateY(-10px)}
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+.card h3{
+    margin:15px 0 5px;
+    color:#d62828;
+}
+.card p{font-weight:600}
+.card button{
+    background:#000;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:20px;
+    margin:15px 0;
+}
+.card button:hover{background:#d62828}
+
+/* ===== CART MODAL ===== */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+.modal-content{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    width:300px;
+}
+.modal-content h3{
+    margin-bottom:10px;
+    color:#d62828;
+}
+.close{
+    float:right;
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* ===== ORDER FORM ===== */
+form input, form button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+form button{
+    background:#d62828;
+    color:#fff;
+    border:none;
+    border-radius:20px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#000;
+    color:#fff;
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <h1>Nam's Pizzas Hub 🍕</h1>
+    <button class="cart-btn" onclick="openCart()">Cart 🛒 (<span id="count">0</span>)</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h2>Love at First Bite ❤️</h2>
+    <p>Fresh • Hot • Cheesy</p>
+</section>
+
+<!-- OFFER -->
+<div class="offer">
+    🎉 Flat 20% OFF | Free Delivery above ₹499 🎉
+</div>
+
+<!-- MENU -->
+<section class="menu">
+    <div class="card" data-name="Margherita" data-price="220">
+        <img src="./margherita.jpg">
+        <h3>Margherita Pizza</h3>
+        <p>₹220</p>
+        <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="Pepperoni" data-price="320">
+        <img src="./pepporni pizza.jpg.jpg">
+        <h3>Pepperoni Pizza</h3>
+        <p>₹320</p>
+        <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="Veg Supreme" data-price="280">
+        <img src="./Veggie-Pizza-.jpg.webp">
+        <h3>Veg Supreme</h3>
+        <p>₹280</p>
+        <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="BBQ Chicken" data-price="350">
+        <img src="./pizza.jpg">
+        <h3>BBQ Chicken</h3>
+        <p>₹350</p>
+        <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+</section>
+
+<!-- CART -->
+<div class="modal" id="cart">
+<div class="modal-content">
+<span class="close" onclick="closeCart()">×</span>
+<h3>Your Cart</h3>
+<div id="items"></div>
+<p><b>Total: ₹<span id="total">0</span></b></p>
+
+<h3>Place Order</h3>
+<form onsubmit="placeOrder(event)">
+<input type="text" placeholder="Your Name" required>
+<input type="text" placeholder="Address" required>
+<input type="tel" placeholder="Mobile Number" required>
+<button type="submit">Confirm Order</button>
+</form>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2025 Nam's Pizzas Hub</p>
+<p>Designed to Impress 🍕</p>
+</footer>
+
+<script>
+let cart=[];
+function addToCart(btn){
+    let card=btn.parentElement;
+    let name=card.dataset.name;
+    let price=+card.dataset.price;
+    let item=cart.find(i=>i.name===name);
+    item?item.qty++:cart.push({name,price,qty:1});
+    document.getElementById("count").innerText=
+        cart.reduce((s,i)=>s+i.qty,0);
+}
+function openCart(){
+    let items=document.getElementById("items");
+    let total=0;
+    items.innerHTML="";
+    cart.forEach(i=>{
+        items.innerHTML+=`<p>${i.name} x ${i.qty}</p>`;
+        total+=i.price*i.qty;
+    });
+    document.getElementById("total").innerText=total;
+    document.getElementById("cart").style.display="flex";
+}
+function closeCart(){
+    document.getElementById("cart").style.display="none";
+}
+function placeOrder(e){
+    e.preventDefault();
+    alert("🎉 Order placed successfully!");
+    cart=[];
+    document.getElementById("count").innerText=0;
+    closeCart();
+}
+</script>
+
+</body>
+</html>
